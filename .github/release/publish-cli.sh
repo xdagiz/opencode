@@ -15,8 +15,8 @@ publish_update cli opencode "$(jq -n --argjson files "$files" '{files: $files}')
 
 if [ "$OPENCODE_CHANNEL" != latest ]; then
   node=()
-  for target in linux-arm64 linux-x64; do node+=("$archives/opencode2-node-$target.tar.gz"); done
-  for target in darwin-arm64 windows-arm64 windows-x64; do node+=("$archives/opencode2-node-$target.zip"); done
+  for target in linux-arm64 linux-x64; do node+=("$archives/opencode2-$target.tar.gz"); done
+  for target in darwin-arm64 windows-arm64 windows-x64; do node+=("$archives/opencode2-$target.zip"); done
   files=$(upload_files "${node[@]}")
   publish_update cli-node npm '{"package": "@opencode/cli-node"}'
   publish_update cli-node opencode "$(jq -n --argjson files "$files" '{files: $files}')"
